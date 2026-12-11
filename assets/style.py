@@ -25,7 +25,7 @@ def show_header():
     print(CYAN + BOLD)
     print("  ╔════════════════════════════════════════════╗")
     print("  ║                                            ║")
-    print("  ║        ----------\\\\GAMES//----------     ║")
+    print("  ║       ----------\\\\GAMES//----------        ║")
     print("  ║                                            ║")
     print("  ╚════════════════════════════════════════════╝")
     print(RESET)
@@ -52,7 +52,7 @@ def show_menu(games):
         "\n  ┌──────────────────────────────────────┐"
     )
     print(
-        "  │  Type /help to know available commands │"
+        "  │ Type /help to know available commands│"
     )
     print(
         "  └──────────────────────────────────────┘"

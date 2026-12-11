@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -59,6 +58,7 @@ def add_game(name, path):
     })
 
     save_games(games)
+
     return True, "Game added successfully!"
 
 
@@ -74,4 +74,56 @@ def remove_game(name):
         return False
 
     save_games(updated)
+
     return True
+
+
+# NEW: UPDATE GAME PATH
+def update_game_path(name, new_path):
+
+    games = load_games()
+
+    for game in games:
+
+        if game["name"].casefold() == name.casefold():
+
+            game["path"] = new_path
+
+            save_games(games)
+
+            return True, "Game path updated successfully!"
+
+    return False, "Game not found!"
+
+
+# NEW: EDIT GAME NAME
+def rename_game(old_name, new_name):
+
+    games = load_games()
+
+    target = next(
+        (
+            game for game in games
+            if game["name"].casefold() == old_name.casefold()
+        ),
+        None
+    )
+
+    if not target:
+        return False, "Game not found!"
+
+    if not new_name.strip():
+        return False, "New game name cannot be empty!"
+
+    if any(
+        game is not target
+        and game["name"].casefold() == new_name.casefold()
+        for game in games
+    ):
+        return False, "Another game already uses that name!"
+
+    target["name"] = new_name
+
+    save_games(games)
+
+    return True, "Game name updated successfully!"

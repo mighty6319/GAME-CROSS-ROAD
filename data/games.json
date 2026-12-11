@@ -3,6 +3,10 @@
         {
             "name": "Forza Horizon 6",
             "path": "C:\\Games\\Forza Horizon 6\\forzahorizon6.exe"
+        },
+        {
+            "name": "Phantom Blade Zero",
+            "path": "C:\\Games\\Phantom-Blade-Zero-AnkerGames\\Phantom Blade Zero\\platform\\steam\\PBZ.exe"
         }
     ]
 }
